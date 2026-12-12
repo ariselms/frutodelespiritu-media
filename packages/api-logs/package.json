@@ -1,0 +1,24 @@
+{
+  "name": "@repo/api-logs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "tsc && node ./dist/tail.js",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "node --eval \"process.exit(0)\""
+  },
+  "dependencies": {
+    "@repo/logger": "workspace:*"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@types/node": "^22.20.8",
+    "eslint": "9.39.5",
+    "typescript": "5.9.3"
+  }
+}

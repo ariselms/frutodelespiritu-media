@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Fruto del Espíritu Visual",
+    "slug": "frutodelespiritu-visual",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "frutodelespiritu-visual",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.frutodelespiritu.visual"
+    },
+    "android": {
+      "package": "com.frutodelespiritu.visual",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
