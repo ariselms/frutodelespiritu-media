@@ -25,8 +25,11 @@ When first importing `ariselms/frutodelespiritu-media` before changing the root 
 
 ### Required Action Before Clicking Deploy
 1. Click the **Root Directory** field (`./`) and select **`apps/web`**.
-2. Confirm that **Application Preset** automatically flips from `Other` to **`Next.js`**.
-3. Leave **Build and Output Settings** at their Next.js defaults — Vercel automatically detects `pnpm@10.34.10` from root `package.json`, respects `.npmrc` (`node-linker=hoisted`), resolves monorepo workspaces via `apps/web/next.config.ts` (`turbopack.root`), and activates **`apps/web/vercel.json`**.
+2. Enable **both** Root Directory monorepo toggles:
+   - **ON:** *Include files outside the root directory in the Build Step* (required so Vercel accesses root `pnpm-lock.yaml`, `turbo.json`, and `packages/*`).
+   - **ON:** *Skip deployments when there are no changes to the root directory or its dependencies*.
+3. Confirm that **Application Preset** automatically flips from `Other` to **`Next.js`**.
+4. Leave **Build and Output Settings** at their defaults — `apps/web/vercel.json` sets `"buildCommand": "cd ../.. && pnpm turbo run build --filter=@repo/web"` so Turborepo compiles upstream `@repo/*` workspace packages before running `next build`.
 
 ---
 

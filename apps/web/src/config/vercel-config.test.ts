@@ -9,6 +9,7 @@ interface VercelGitConfig {
 interface VercelProjectConfig {
   readonly $schema?: string;
   readonly framework?: string;
+  readonly buildCommand?: string;
   readonly git?: VercelGitConfig;
   readonly ignoreCommand?: string;
 }
@@ -24,6 +25,9 @@ describe("apps/web/vercel.json strict 2-branch deployment policy", () => {
     const parsed = JSON.parse(raw) as VercelProjectConfig;
 
     expect(parsed.framework).toBe("nextjs");
+    expect(parsed.buildCommand).toBe(
+      "cd ../.. && pnpm turbo run build --filter=@repo/web",
+    );
     expect(parsed.git?.deploymentEnabled).toBeDefined();
 
     const deploymentEnabled = parsed.git?.deploymentEnabled ?? {};
